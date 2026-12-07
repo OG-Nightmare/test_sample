@@ -1,0 +1,14 @@
+import {chromium} from '@playwright/test';
+import fs from 'node:fs';
+fs.mkdirSync('artifacts',{recursive:true});
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const page=await browser.newPage({viewport:{width:1440,height:1000}});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://localhost:5180',{waitUntil:'networkidle'});await page.waitForTimeout(2300);
+await page.screenshot({path:'artifacts/exhibition-desktop.png'});
+await page.getByRole('button',{name:'Pause showcase',exact:true}).click();
+await page.locator('.exhibition-selector button').nth(3).click();await page.waitForTimeout(1300);await page.screenshot({path:'artifacts/exhibition-zx10r.png'});
+await page.locator('#collection').scrollIntoViewIfNeeded();await page.waitForTimeout(600);await page.screenshot({path:'artifacts/exhibition-collection.png'});
+await page.locator('#garage').scrollIntoViewIfNeeded();await page.waitForTimeout(600);await page.screenshot({path:'artifacts/exhibition-garage.png'});
+await page.setViewportSize({width:390,height:844});await page.goto('http://localhost:5180');await page.waitForTimeout(2300);await page.screenshot({path:'artifacts/exhibition-mobile.png'});
+console.log(JSON.stringify({errors,overflow:await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)}));await browser.close();

@@ -1,0 +1,2 @@
+import type {Request,Response} from '../server/http.js';
+export default function handler(_req:Request,res:Response){res.setHeader('Content-Type','text/plain');res.setHeader('Cache-Control','public, max-age=60');const live=process.env.VERCEL_ENV==='production'&&process.env.BUSINESS_VERIFIED==='true'&&process.env.VITE_DATA_MODE==='production';res.end(live?`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /showcase/\nDisallow: /sell\nSitemap: ${process.env.SITE_URL}/sitemap.xml\n`:'User-agent: *\nDisallow: /\n')}

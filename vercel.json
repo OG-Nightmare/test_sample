@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {"api/page.ts":{"includeFiles":"{dist/index.html,server-render/**}","maxDuration":30},"api/upload.ts":{"maxDuration":60}},
+  "routes": [
+    {"src":"/(.*)","headers":{"X-Content-Type-Options":"nosniff","Referrer-Policy":"strict-origin-when-cross-origin","X-Frame-Options":"DENY","Permissions-Policy":"camera=(), microphone=(), geolocation=(), payment=()","Content-Security-Policy":"default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://challenges.cloudflare.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"},"continue":true},
+    {"src":"/assets/(.*)","headers":{"Cache-Control":"public, max-age=31536000, immutable"},"continue":true},
+    {"src":"/optimized/(.*)","headers":{"Cache-Control":"public, max-age=86400, stale-while-revalidate=604800"},"continue":true},
+    {"src":"/index.html","status":308,"headers":{"Location":"/"}},
+    {"src":"/","dest":"/api/page?path=/"},
+    {"src":"/robots.txt","dest":"/api/robots"},
+    {"src":"/sitemap.xml","dest":"/api/sitemap"},
+    {"handle":"filesystem"},
+    {"src":"/api/(.*)","status":404},
+    {"src":"/(.*)","dest":"/api/page?path=/$1"}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "file": "public/showcase/motorcycles.png",
+  "source": "OpenAI built-in image generation",
+  "created": "2026-12-07",
+  "type": "AI-generated representative concept illustrations; not inventory photography",
+  "layout": "3 columns x 2 rows; Z900, CBR600RR, Super Meteor 650, ZX-10R, Hayabusa, S1000RR",
+  "prompt": "Six isolated representative motorcycles in a strict 3-column 2-row transparent atlas, consistent front-right three-quarter automotive studio render, amber rim light, full vehicles visible; green naked, red supersport, bronze cruiser, green supersport, silver sport tourer, white/blue/red supersport.",
+  "replacement": "Set each model.image in src/showcase-data.ts to its licensed transparent image path."
+}

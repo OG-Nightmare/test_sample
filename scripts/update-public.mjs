@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+let m=fs.readFileSync('src/main.tsx','utf8');
+m=m.replace("import Enquiry from './Enquiry';","import Enquiry from './Enquiry';\nimport {usePublicInventory,usePublicBike} from './public-data';\nimport {track} from './telemetry';");
+m=m.replace("const [sort,setSort]=useState('recent');","const [sort,setSort]=useState('recent');const [page,setPage]=useState(0);");
+m=m.replace("const set=(k:string,v:string)=>{","const query=usePublicInventory({page,make,category:cat,status,search,sort},bikes);const set=(k:string,v:string)=>{setPage(0);track('inventory_filter');");
+m=m.replace('()=>bikes.filter(b=>b.published','()=>query.bikes.filter(b=>b.published').replace('[bikes,make,cat,status,search,sort]','[query.bikes,make,cat,status,search,sort]');
+m=m.replace('onChange={e=>setSearch(e.target.value)}','onChange={e=>{setSearch(e.target.value);setPage(0)}}');
+m=m.replace('onChange={e=>setSort(e.target.value)}','onChange={e=>{setSort(e.target.value);setPage(0)}}');
+m=m.replace('[...new Set(bikes.map(x=>x.make))]','[...new Set([...query.facets.makes,...bikes.map(x=>x.make)])]');
+m=m.replace('DEMONSTRATION INVENTORY — All listings, specifications and prices are illustrative and are not verified stock.',"{productionData?'Explore the current collection. Confirm availability and details with the showroom.':'DEMONSTRATION INVENTORY — All listings, specifications and prices are illustrative and are not verified stock.'}");
+m=m.replace('{filtered.length} MOTORCYCLES','{productionData?query.count:filtered.length} MOTORCYCLES');
+m=m.replace('THE COLLECTION / DEMO',"THE COLLECTION / {productionData?'NEW DELHI':'DEMO'}");
+m=m.replace('{filtered.length?<div className="bike-grid">','{query.error?<div role="alert">{query.error}<button onClick={query.retry}>Retry</button></div>:query.loading?<p role="status">Loading motorcycles…</p>:filtered.length?<div className="bike-grid">');
+m=m.replace("</button></div>}</section></>}","</button></div>}{productionData&&query.count>24&&<nav className=\"pagination\" aria-label=\"Inventory pages\"><button disabled={page===0} onClick={()=>setPage(p=>p-1)}>PREVIOUS</button><span>Page {page+1} of {Math.ceil(query.count/24)}</span><button disabled={(page+1)*24>=query.count} onClick={()=>setPage(p=>p+1)}>NEXT</button></nav>}</section></>}");
+m=m.replace("const bike=bikes.find(x=>x.slug===slug&&x.published);if(!bike)","const {bike,loading,error}=usePublicBike(slug,bikes.find(x=>x.slug===slug&&x.published));if(loading)return <section className=\"section\" role=\"status\">Loading motorcycle…</section>;if(error)return <section className=\"section\" role=\"alert\">The motorcycle could not be loaded. <button onClick={()=>location.reload()}>Retry</button></section>;if(!bike)");
+m=m.replace('Business information is supplied for this prototype and requires owner confirmation.',"{businessVerified?'Visit us during showroom hours.':'Business information is supplied for this prototype and requires owner confirmation.'}");
+m=m.replace('<Enquiry type="Callback / showroom appointment"/>', '<Enquiry type="Callback / showroom appointment"/>');
+fs.writeFileSync('src/main.tsx',m);

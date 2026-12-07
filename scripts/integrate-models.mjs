@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+let s=fs.readFileSync('src/Showcase.tsx','utf8');
+s=s.replace('useCallback, useEffect','lazy, Suspense, useCallback, useEffect');
+s=s.replace("import {useQuality} from './Quality';","import {useQuality} from './Quality';\nimport modelManifest from './model-manifest.json';\nconst MotorcycleScene=lazy(()=>import('./MotorcycleScene'));\nconst modelAssets=modelManifest as Record<string,string>;");
+s=s.replace('const {mode:quality}=useQuality();','const {mode:quality}=useQuality();\n  const [webglReady,setWebglReady]=useState<string|null>(null);');
+s=s.replace('<section className="exhibition-hero"','<section className={"exhibition-hero"+(webglReady&&webglReady===modelAssets[model.id]?" has-webgl":"")}');
+s=s.replace('<div className="exhibition-platform"','{quality!=="lite"&&visible&&modelAssets[model.id]&&<Suspense fallback={null}><MotorcycleScene url={modelAssets[model.id]} nextUrl={modelAssets[showcaseModels[(active+1)%6].id]} quality={quality} running={!paused&&!focusPaused} onReady={setWebglReady}/></Suspense>}<div className="exhibition-platform"');
+s=s.replace('const arrange=()=>{','const arrange=()=>{\n      root.current?.classList.add("stage-ready");');
+fs.writeFileSync('src/Showcase.tsx',s);
+let html=fs.readFileSync('index.html','utf8').replace('<meta name="theme-color"','<link rel="icon" href="/favicon.svg"/><meta name="theme-color"');fs.writeFileSync('index.html',html);
+let e=fs.readFileSync('src/Experience.tsx','utf8');
+e=e.replace("const [ids,setIds]=useState<string[]>(()=>{try{return JSON.parse(localStorage.getItem('tu-compare')||'[]')}catch{return[]}});","const [ids,setIds]=useState<string[]>([]);const [preferencesReady,setPreferencesReady]=useState(false);useEffect(()=>{try{setIds(JSON.parse(localStorage.getItem('tu-compare')||'[]'))}catch{}setPreferencesReady(true)},[]);");
+e=e.replace("useEffect(()=>{localStorage.setItem('tu-compare',JSON.stringify(ids))},[ids]);","useEffect(()=>{if(preferencesReady)try{localStorage.setItem('tu-compare',JSON.stringify(ids))}catch{}},[ids,preferencesReady]);");
+fs.writeFileSync('src/Experience.tsx',e);

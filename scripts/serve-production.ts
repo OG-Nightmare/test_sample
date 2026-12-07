@@ -1,0 +1,17 @@
+import {createServer} from 'node:http';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {gzipSync} from 'node:zlib';
+import page from '../api/page.js';
+import enquiry from '../api/enquiry.js';
+import upload from '../api/upload.js';
+import image from '../api/image.js';
+import robots from '../api/robots.js';
+import sitemap from '../api/sitemap.js';
+import monitor from '../api/monitor.js';
+import type {Request} from '../server/http.js';
+const port=Number(process.env.PORT||5183);const root=path.resolve('dist');
+const config=JSON.parse(await fs.readFile('vercel.json','utf8'));
+const mime:Record<string,string>={'.js':'text/javascript','.css':'text/css','.webp':'image/webp','.png':'image/png','.woff2':'font/woff2','.woff':'font/woff','.json':'application/json','.svg':'image/svg+xml'};
+const endpoints:Record<string,Function>={'/api/enquiry':enquiry,'/api/upload':upload,'/api/image':image,'/api/robots':robots,'/api/sitemap':sitemap,'/api/monitor':monitor,'/robots.txt':robots,'/sitemap.xml':sitemap};
+createServer(async(req,res)=>{const url=new URL(req.url||'/','http://localhost');for(const [key,value] of Object.entries(config.routes[0].headers))res.setHeader(key,String(value));const end=res.end.bind(res);res.end=((chunk:any,...args:any[])=>{const type=String(res.getHeader('Content-Type')||'');if(chunk&&/gzip/.test(req.headers['accept-encoding']||'')&&/text|json|javascript|xml/.test(type)){res.setHeader('Content-Encoding','gzip');res.setHeader('Vary','Accept-Encoding');return end(gzipSync(Buffer.from(chunk)))}return end(chunk,...args)}) as typeof res.end;try{const handler=endpoints[url.pathname];if(handler)return await handler(req,res);if(url.pathname.startsWith('/api/')){res.statusCode=404;return res.end('Not found')}const file=path.resolve(root,'.'+decodeURIComponent(url.pathname));if(file.startsWith(root+path.sep)&&path.extname(file)&&!file.endsWith('index.html')){try{const data=await fs.readFile(file);res.setHeader('Content-Type',mime[path.extname(file)]||'application/octet-stream');res.setHeader('Cache-Control',url.pathname.startsWith('/assets/')?'public, max-age=31536000, immutable':'public, max-age=86400');res.end(data);return}catch{res.statusCode=404;res.end('Not found');return}}await page(req as Request,res)}catch{res.statusCode=500;res.end('Request failed')}}).listen(port,'127.0.0.1',()=>console.log(`Production SSR preview: http://localhost:${port}`));

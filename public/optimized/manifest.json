@@ -1,0 +1,69 @@
+{
+  "source": "Original generated concept artwork; not actual inventory",
+  "assets": [
+    {
+      "file": "public/optimized/z900-320.webp",
+      "bytes": 36214
+    },
+    {
+      "file": "public/optimized/z900-512.webp",
+      "bytes": 70916
+    },
+    {
+      "file": "public/optimized/cbr600rr-320.webp",
+      "bytes": 32812
+    },
+    {
+      "file": "public/optimized/cbr600rr-512.webp",
+      "bytes": 63264
+    },
+    {
+      "file": "public/optimized/super-meteor-650-320.webp",
+      "bytes": 34268
+    },
+    {
+      "file": "public/optimized/super-meteor-650-512.webp",
+      "bytes": 67932
+    },
+    {
+      "file": "public/optimized/zx10r-320.webp",
+      "bytes": 35318
+    },
+    {
+      "file": "public/optimized/zx10r-512.webp",
+      "bytes": 69368
+    },
+    {
+      "file": "public/optimized/hayabusa-320.webp",
+      "bytes": 29844
+    },
+    {
+      "file": "public/optimized/hayabusa-512.webp",
+      "bytes": 58528
+    },
+    {
+      "file": "public/optimized/s1000rr-320.webp",
+      "bytes": 36284
+    },
+    {
+      "file": "public/optimized/s1000rr-512.webp",
+      "bytes": 70876
+    },
+    {
+      "file": "public/optimized/hero-320.webp",
+      "bytes": 5852
+    },
+    {
+      "file": "public/optimized/hero-640.webp",
+      "bytes": 18854
+    },
+    {
+      "file": "public/optimized/hero-960.webp",
+      "bytes": 37106
+    },
+    {
+      "file": "public/optimized/hero-1536.webp",
+      "bytes": 76518
+    }
+  ]
+}
